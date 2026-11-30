@@ -975,6 +975,13 @@ body.kt-menue-knopf #modal .kl-bar{min-height:var(--kt-zh);margin-bottom:14px;fl
 /* Platzhalter so breit wie der Zurück-Knopf: passt das Schild nicht daneben, rutscht es in die nächste Zeile */
 body.kt-menue-knopf #modal .kl-bar::before{content:"";flex:none;width:var(--kt-zb,180px);height:var(--kt-zh)}
 body.kt-menue-knopf #modal .kl-bar .kl-badge{margin-left:auto}
+/* Start-Knopf oben rechts im Kasten, auf Höhe von Zurück (Wunsch 30.11.2026) */
+body.kt-menue-knopf #mn-page2 #start-btn{position:absolute;top:var(--kt-pt);right:var(--kt-pl);width:auto;margin:0;
+  height:var(--kt-zh);padding:0 26px;font-size:1.45rem;border-radius:40px;white-space:nowrap;display:flex;align-items:center;gap:6px;
+  box-shadow:0 5px 0 #2e7d32,0 8px 18px rgba(0,0,0,.2)}
+/* Rechenzeichen · und : sind in der Grundschrift sehr klein */
+.chip[data-op]{font-size:2.2rem;line-height:1}
+.chip[data-op="mal"],.chip[data-op="geteilt"]{font-size:4.2rem;font-weight:700;padding-bottom:.12em}
 /* alte, kleine Zurück-Knöpfe ausblenden (sie bleiben im Code und werden vom großen Knopf ausgelöst) */
 #modal .back-btn,#pr-home,#geo-home,#hz-home,#sb-home,#lu-home,#btn-quit{display:none !important}
 .kl-bar{justify-content:flex-end;min-height:0}
@@ -1150,6 +1157,11 @@ input[type=range].spd{min-width:0}
   #modal .panel{padding:22px 16px;--kt-pt:22px;--kt-pl:16px}
   .tile-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
   .player-overlay{min-width:0;padding:6px 10px 8px !important}
+}
+@media (max-width:480px){
+  /* zu schmal für beide nebeneinander: Start direkt unter Zurück, rechts */
+  body.kt-menue-knopf #mn-page2 #start-btn{top:calc(var(--kt-pt) + var(--kt-zh) + 12px);font-size:1.2rem;padding:0 18px}
+  body.kt-menue-knopf #modal #mn-page2.menu-page.active::before{height:calc(2 * var(--kt-zh) + 36px)}
 }
 @media (prefers-reduced-motion:reduce){#kt-zurueck,.player-overlay{transition:none}}
 </style>
