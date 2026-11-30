@@ -946,6 +946,176 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #f5c400;outline-
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:var(--sand-dark)}
 ::-webkit-scrollbar-thumb{background:var(--sand-border);border-radius:3px}
+
+/* ══════════════════════════════════════════════════════════════════
+   KINDGERECHT (30.11.2026): heller Hintergrund, große Schrift und Knöpfe,
+   ein Zurück-Knopf (#kt-zurueck) für alle Seiten, farbige Spielerkarten.
+   Spieler 1 = Blau + Delfin, Spieler 2 = Orange + Löwe.
+   ══════════════════════════════════════════════════════════════════ */
+:root{--kt-p1:#1e88e5;--kt-p1d:#1565c0;--kt-p2:#f57c00;--kt-p2d:#d35400;--kt-zh:60px}
+html,body{background:#bfe8ff}
+body{background:linear-gradient(180deg,#8fd3ff 0%,#c4ebff 45%,#e6f7d2 100%) fixed}
+
+/* ── Zurück-Knopf: immer oben links, immer gleich ── */
+#kt-zurueck{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:105;
+  display:flex;align-items:center;gap:8px;height:var(--kt-zh);padding:0 22px 0 12px;border:4px solid #fff;border-radius:40px;
+  background:#ff7043;color:#fff;font-family:'Grundschrift','Andika',sans-serif;font-weight:700;font-size:1.45rem;
+  box-shadow:0 5px 0 #c63f17,0 8px 18px rgba(0,0,0,.25);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .1s,box-shadow .1s}
+#kt-zurueck svg{width:34px;height:34px;flex:none}
+#kt-zurueck:active{transform:translateY(4px);box-shadow:0 1px 0 #c63f17,0 3px 8px rgba(0,0,0,.25)}
+#kt-zurueck[hidden]{display:none}
+/* alte, kleine Zurück-Knöpfe ausblenden (sie bleiben im Code und werden vom großen Knopf ausgelöst) */
+#modal .back-btn,#pr-home,#geo-home,#hz-home,#sb-home,#lu-home,#btn-quit{display:none !important}
+.kl-bar{justify-content:flex-end;min-height:0}
+
+/* ── Menü: heller Himmel statt Schwarz ── */
+#modal.overlay{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  padding:calc(var(--kt-zh) + 24px) 14px 18px}
+#modal .panel{width:min(780px,100%);border-radius:34px;border:5px solid #fff;padding:30px 28px;
+  box-shadow:0 14px 40px rgba(20,70,110,.25)}
+body.kt-start #modal.overlay{padding-top:18px}
+.logo{font-size:clamp(2.6rem,7vw,3.6rem)}
+.logo-sub{font-size:clamp(1.2rem,3vw,1.5rem);color:#4a4335}
+.mode-header h2{font-size:clamp(1.7rem,4vw,2.2rem)}
+.mode-header .tile-ico{font-size:2.4rem}
+.sec-label{font-size:1.35rem;text-transform:none;letter-spacing:.02em;color:#4a4335;margin:22px 0 10px}
+.kl-badge{font-size:1.2rem;padding:8px 18px}
+
+/* Kacheln groß und bunt */
+.tile-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.mode-tile{background:#fff;border:4px solid var(--kt-tc,#90caf9);border-radius:24px;padding:18px 12px;gap:8px;
+  box-shadow:0 5px 0 var(--kt-tc,#90caf9);min-width:120px}
+.mode-tile .tile-ico{font-size:2.8rem}
+.mode-tile .tile-lbl{font-size:1.25rem}
+.mode-tile.big-mt{padding:20px 12px}
+.mode-tile.big-mt .tile-ico{font-size:3.4rem}
+.mode-tile.big-mt .tile-lbl{font-size:1.4rem}
+.tile-sub{font-size:1rem;color:#5d5546}
+.mode-tile:nth-child(6n+1){--kt-tc:#64b5f6}
+.mode-tile:nth-child(6n+2){--kt-tc:#ef5350}
+.mode-tile:nth-child(6n+3){--kt-tc:#66bb6a}
+.mode-tile:nth-child(6n+4){--kt-tc:#ffa726}
+.mode-tile:nth-child(6n+5){--kt-tc:#ab47bc}
+.mode-tile:nth-child(6n+6){--kt-tc:#26a69a}
+.mode-tile.active{background:var(--kt-tc,var(--court));border-color:var(--kt-tc,var(--court));box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.mode-tile.active .tile-lbl,.mode-tile.active .tile-sub{color:#fff}
+
+.chip{font-size:1.3rem;padding:12px 22px;border-width:3px}
+.chip-sm{font-size:1.25rem;padding:10px 18px}
+.chip-sq{width:66px;height:66px;font-size:1.6rem}
+.sel-link{font-size:1.15rem}
+input.nm{font-size:1.4rem;padding:14px 16px;border-width:3px;border-radius:16px}
+.spd-lbl{font-size:1.25rem}
+.spd-ico{font-size:1.6rem}
+.spd-val{font-size:1.4rem}
+input[type=range].spd{height:34px}
+#start-btn{font-size:clamp(1.6rem,4vw,2rem);padding:22px;background:#43a047;border:4px solid #fff;
+  box-shadow:0 6px 0 #2e7d32,0 10px 22px rgba(0,0,0,.2)}
+.lvl-t{font-size:clamp(1.4rem,3.4vw,1.8rem)}
+.lvl-s{font-size:1rem}
+
+/* ── Übungs- und Spielbildschirme ── */
+.scr{background:#fdf8ee}
+.scr-top{min-height:calc(var(--kt-zh) + 20px);padding:10px 14px 10px calc(12px + 200px);background:#fff;
+  border-bottom:4px solid #bfe3ff}
+.scr-title{font-size:clamp(1.4rem,3.4vw,2rem)}
+.scr-btn{font-size:1.3rem;min-height:56px;padding:10px 22px;border-width:3px}
+.prog-txt{font-size:1.45rem}
+.pr-q{font-size:clamp(1.4rem,3vw,1.8rem)}
+.hz-info{font-size:1.4rem}
+.pause-box{width:min(480px,92vw)}
+.spd-row .spd-lbl{min-width:0;width:7.5em;max-width:28%;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input[type=range].spd{min-width:0}
+.dot{width:22px;height:22px}
+.ans-btn{font-size:clamp(1.8rem,4.4vw,3rem);min-height:90px;border-radius:22px}
+.sb-player .ans-btn{font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.lu-side .ans-btn{font-size:clamp(1.4rem,2.8vw,2.1rem);white-space:nowrap}
+.btn-big{font-size:1.45rem;padding:16px 30px}
+.geo-opt{font-size:clamp(1.2rem,2.6vw,1.6rem);padding:18px 10px}
+
+/* ── Tennis-Spielfeld ── */
+#ctrl-bar{left:auto;right:12px;transform:none;top:calc(10px + env(safe-area-inset-top,0px));gap:10px;padding:6px;background:rgba(0,0,0,.25);border-radius:40px}
+.ctrl-btn{width:56px;height:56px;border-radius:50%;background:#fff;color:#1b5e20;font-size:1.6rem;border:3px solid #fff;
+  box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0}
+.ctrl-btn:active{background:#e8f5e9;color:#1b5e20}
+#target-bar{top:auto;bottom:10px;font-size:1.1rem;color:rgba(255,255,255,.85)}
+.btn-col{width:min(175px,30vw)}
+.cat-btn{font-size:clamp(1.05rem,2.6vw,1.5rem);min-height:62px;max-height:92px;border-radius:18px}
+#word-display{font-size:clamp(1.1rem,3.4vw,2rem);padding:10px 22px}
+
+/* Spielerkarten im Tennis: oben an der Mittellinie */
+.player-overlay{top:12px;transform:none;gap:2px;padding:8px 18px 10px !important;border-radius:24px;border:4px solid #fff;
+  min-width:150px;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}
+.player-overlay.left{left:auto;right:calc(50% + 10px);transform:none}
+.player-overlay.right{left:calc(50% + 10px);transform:none}
+#court-wrap .player-overlay.left{background:var(--kt-p1)}
+#court-wrap .player-overlay.right{background:var(--kt-p2)}
+.player-overlay .p-name,.player-overlay .p-name.active{font-size:clamp(1.15rem,2.6vw,1.6rem);color:#fff;text-shadow:none;
+  max-width:min(260px,34vw);overflow:hidden;text-overflow:ellipsis}
+.player-overlay .p-pts,.player-overlay .p-pts.active{font-size:clamp(2.6rem,7vw,4rem);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.player-overlay .p-dot{width:16px;height:16px;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7)}
+.player-overlay .p-dot.filled{background:#ffeb3b;border-color:#fff}
+.player-overlay .p-state{color:#fff;font-weight:700;font-size:1.1rem}
+.player-overlay:has(.p-name.active){box-shadow:0 0 0 6px #ffeb3b,0 6px 16px rgba(0,0,0,.3)}
+/* Uhr-Duell: Uhr in der Mitte, Spielerkarten in den Ecken unter Zurück bzw. Pause */
+#court-wrap.uhr-mode .player-overlay{top:calc(var(--kt-zh) + 26px)}
+#court-wrap.uhr-mode .player-overlay.left{left:10px;right:auto}
+#court-wrap.uhr-mode .player-overlay.right{left:auto;right:10px}
+#court-wrap.uhr-mode #uhr-center{top:calc(var(--kt-zh) + 26px)}
+.geo-fall{font-size:clamp(1.15rem,2.6vw,1.6rem)}
+
+/* Tier-Symbole vor den Namen (überall gleich) */
+.player-overlay.left .p-name::before,#sb-p0 .sb-pname::before,#hz-p0 .sb-pname::before,
+#hz-lane0 .hz-lname::before,#geo-lane0 .hz-lname::before{content:"🐬 "}
+.player-overlay.right .p-name::before,#sb-p1 .sb-pname::before,#hz-p1 .sb-pname::before,
+#hz-lane1 .hz-lname::before,#geo-lane1 .hz-lname::before{content:"🦁 "}
+
+/* Spielerkarten in Silben-Duell und Herz-Duell */
+#sb-p0 .sb-pname,#hz-p0 .sb-pname,#sb-p1 .sb-pname,#hz-p1 .sb-pname{color:#fff;font-size:clamp(1.2rem,2.6vw,1.7rem);
+  padding:8px 14px;border-radius:20px 20px 0 0;border:4px solid #fff;border-bottom:0}
+#sb-p0 .sb-pts,#hz-p0 .sb-pts,#sb-p1 .sb-pts,#hz-p1 .sb-pts{color:#fff;font-size:clamp(2.8rem,7vw,4.4rem);
+  padding:2px 10px 10px;border-radius:0 0 20px 20px;border:4px solid #fff;border-top:0;margin-top:-12px;
+  box-shadow:0 6px 14px rgba(0,0,0,.18)}
+#sb-p0 .sb-pname,#sb-p0 .sb-pts,#hz-p0 .sb-pname,#hz-p0 .sb-pts{background:var(--kt-p1)}
+#sb-p1 .sb-pname,#sb-p1 .sb-pts,#hz-p1 .sb-pname,#hz-p1 .sb-pts{background:var(--kt-p2)}
+.sb-player.win .sb-pts{color:#fff;box-shadow:0 0 0 6px #ffeb3b}
+
+/* Spielerköpfe in den Bahnen (Herzregen, Sachunterricht-Battles) */
+.hz-lhead{padding:8px 14px;font-size:clamp(1.15rem,2.6vw,1.6rem);color:#fff}
+#hz-lane0 .hz-lhead,#geo-lane0 .hz-lhead{background:var(--kt-p1)}
+#hz-lane1 .hz-lhead,#geo-lane1 .hz-lhead{background:var(--kt-p2)}
+.hz-lpts{font-size:clamp(1.8rem,4.4vw,2.6rem);min-width:2.2em;padding:2px 14px;border-radius:30px;background:#fff;text-align:center;line-height:1.1}
+#hz-lane0 .hz-lpts,#geo-lane0 .hz-lpts{color:var(--kt-p1d)}
+#hz-lane1 .hz-lpts,#geo-lane1 .hz-lpts{color:var(--kt-p2d)}
+
+/* Ergebnis, Pause, Nachfrage */
+.win-box h2{font-size:clamp(2rem,6vw,2.8rem)}
+.win-sub{font-size:1.4rem}
+.win-btns button,.pause-actions button,.confirm-btns button{font-size:1.35rem;min-height:60px;padding:12px 24px}
+.confirm-box p{font-size:1.35rem}
+.confirm-box{width:min(420px,90vw)}
+
+/* Schließen-Kreuze in Fenstern groß und in der Farbe des Zurück-Knopfs */
+.sp-close,.geo-pop-x{width:54px;height:54px;min-width:54px;border-radius:50%;background:#ff7043 !important;color:#fff !important;
+  font-size:1.7rem;border:3px solid #fff;box-shadow:0 4px 0 #c63f17;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.sp-apply{font-size:1.4rem;min-height:60px}
+@media (max-width:760px){
+  /* schmal: Spielerkarten unter Zurück/Pause, damit nichts übereinander liegt */
+  #court-wrap:not(.uhr-mode) .player-overlay{top:calc(var(--kt-zh) + 26px)}
+}
+@media (max-width:600px){
+  :root{--kt-zh:52px}
+  #kt-zurueck{font-size:1.2rem;padding:0 16px 0 8px}
+  #kt-zurueck svg{width:28px;height:28px}
+  .scr-top{padding-left:calc(12px + 160px);gap:8px}
+  .scr-title{font-size:1.3rem}
+  .scr-btn{font-size:1.05rem;min-height:48px;padding:8px 14px}
+  #modal .panel{padding:22px 16px}
+  .tile-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .player-overlay{min-width:0;padding:6px 10px 8px !important}
+}
+@media (prefers-reduced-motion:reduce){#kt-zurueck,.player-overlay{transition:none}}
 </style>
 
 <!-- ══ KONFETTI ══ -->
@@ -2154,7 +2324,7 @@ function buildMathButtons(choices){
       btn.textContent=fmtN(val);
       btn.style.background=colors[i%colors.length];
       const len=fmtN(val).length;
-      btn.style.fontSize=len>12?'clamp(.65rem,1.8vw,.85rem)':len>8?'clamp(.75rem,2.2vw,1rem)':'clamp(.95rem,2.8vw,1.25rem)';
+      btn.style.fontSize=len>12?'clamp(.95rem,2.1vw,1.2rem)':len>8?'clamp(1.05rem,2.5vw,1.45rem)':'clamp(1.25rem,3.4vw,1.9rem)';
       btn.addEventListener('pointerdown',e=>{
         e.preventDefault();
         try{btn.releasePointerCapture(e.pointerId);}catch(_){}
@@ -2276,7 +2446,7 @@ function pickWord(){
     const t=geoTennisTask();
     st.mathCorrect=t.correct; st.mathChoices=t.choices;
     wordDisplay.innerHTML=t.html;
-    wordDisplay.style.fontSize='clamp(1rem,3vw,1.5rem)';
+    wordDisplay.style.fontSize='clamp(1.2rem,3.4vw,1.9rem)';
     wordDisplay.style.padding=t.map?'6px':'';
     wordDisplay.style.background=t.map?'#fff':'';
     wordDisplay.style.boxShadow='';
@@ -2831,7 +3001,7 @@ function uhrFillTexts(p){
   [...col.children].forEach((b,i)=>{
     const t=UR.items[i].txt;
     b.textContent=t;
-    b.style.fontSize=t.length>16?'clamp(.85rem,1.7vw,1.2rem)':t.length>10?'clamp(.95rem,1.9vw,1.35rem)':'';
+    b.style.fontSize=t.length>16?'clamp(1rem,2vw,1.35rem)':t.length>10?'clamp(1.1rem,2.3vw,1.5rem)':'';
     b.classList.remove('u-wait');
   });
 }
@@ -5105,5 +5275,83 @@ function stopConfetti(){
   confettiCanvas.style.display='none';
   confCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
 }
+</script>
+
+<!-- ══ ZURÜCK-KNOPF (kindgerecht, 30.11.2026) ══ -->
+<button id="kt-zurueck" type="button" aria-label="Zurück" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Zurück</span>
+</button>
+<script>
+// Ein Knopf für alle Seiten. Er löst immer die schon vorhandene Rücksprung-Funktion der jeweiligen Seite aus.
+(function(){
+  'use strict';
+  var knopf=document.getElementById('kt-zurueck');
+  function sichtbar(el){
+    if(!el||el.hidden) return false;
+    var cs=getComputedStyle(el);
+    return cs.display!=='none'&&cs.visibility!=='hidden';
+  }
+  function offeneSeite(){
+    var p=document.querySelector('#modal .menu-page.active');
+    return p?p.id:null;
+  }
+  function sichtbarerBildschirm(){
+    var s=document.querySelectorAll('.scr');
+    for(var i=0;i<s.length;i++) if(sichtbar(s[i])) return s[i];
+    return null;
+  }
+  // Was passiert beim Antippen? Ist ein Fenster offen (Nachfrage, Einstellungen, Steckbrief),
+  // bleibt der Knopf weg – das Fenster hat sein eigenes großes Schließen-Kreuz.
+  function fensterOffen(){
+    var co=document.getElementById('confirm-overlay');
+    if(co&&co.classList.contains('visible')) return true;
+    if(document.querySelector('.drawer.open')) return true;
+    var sp=document.getElementById('settings-panel');
+    if(sp&&sp.classList.contains('open')) return true;
+    var pa=document.getElementById('pause-overlay');
+    if(pa&&pa.classList.contains('visible')) return true;
+    var gp=document.getElementById('geo-pop');
+    if(gp&&!gp.hidden&&sichtbar(document.getElementById('geo-screen'))) return true;
+    return false;
+  }
+  function ziel(){
+    if(fensterOffen()) return null;
+    var ws=document.getElementById('win-screen');
+    if(sichtbar(ws)) return function(){ goToMenu(); };
+    var md=document.getElementById('modal');
+    if(sichtbar(md)){
+      var id=offeneSeite();
+      if(!id||id==='mn-pageK') return null;
+      if(id==='mn-page2') return function(){ document.getElementById('mn-back-btn').click(); };
+      var b=document.querySelector('#'+id+' [data-back]');
+      return b?function(){ b.click(); }:null;
+    }
+    var scr=sichtbarerBildschirm();
+    if(scr){
+      var h=scr.querySelector('.scr-top [id$="-home"]');
+      return h?function(){ h.click(); }:null;
+    }
+    var g=document.getElementById('game');
+    if(sichtbar(g)) return function(){ askQuit(); };
+    return null;
+  }
+  function aktualisieren(){
+    var z=ziel();
+    knopf.hidden=!z;
+    var md=document.getElementById('modal');
+    document.body.classList.toggle('kt-start', sichtbar(md)&&offeneSeite()==='mn-pageK');
+  }
+  knopf.addEventListener('click',function(){
+    var z=ziel();
+    if(z) z();
+    setTimeout(aktualisieren,0);
+  });
+  // nach jedem Antippen und regelmäßig prüfen, ob der Knopf gebraucht wird
+  document.addEventListener('click',function(){ setTimeout(aktualisieren,0); },true);
+  document.addEventListener('keydown',function(){ setTimeout(aktualisieren,0); });
+  setInterval(aktualisieren,400);
+  aktualisieren();
+})();
 </script>
 </body></html>
