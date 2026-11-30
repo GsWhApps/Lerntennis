@@ -965,6 +965,16 @@ body{background:linear-gradient(180deg,#8fd3ff 0%,#c4ebff 45%,#e6f7d2 100%) fixe
 #kt-zurueck svg{width:34px;height:34px;flex:none}
 #kt-zurueck:active{transform:translateY(4px);box-shadow:0 1px 0 #c63f17,0 3px 8px rgba(0,0,0,.25)}
 #kt-zurueck[hidden]{display:none}
+/* im Menü: oben links im Kasten, auf einer Höhe mit dem Klassen-Schild */
+#modal .panel{position:relative;--kt-pt:30px;--kt-pl:28px}
+#kt-zurueck.im-kasten{position:absolute;top:var(--kt-pt);left:var(--kt-pl)}
+body.kt-menue-knopf #modal.overlay{padding-top:18px}
+body.kt-menue-knopf #modal .menu-page.active::before{content:"";display:block;height:calc(var(--kt-zh) + 26px)}
+body.kt-menue-knopf #modal .menu-page.active:has(> .kl-bar)::before{display:none}
+body.kt-menue-knopf #modal .kl-bar{min-height:var(--kt-zh);margin-bottom:14px;flex-wrap:wrap;justify-content:space-between;row-gap:10px}
+/* Platzhalter so breit wie der Zurück-Knopf: passt das Schild nicht daneben, rutscht es in die nächste Zeile */
+body.kt-menue-knopf #modal .kl-bar::before{content:"";flex:none;width:var(--kt-zb,180px);height:var(--kt-zh)}
+body.kt-menue-knopf #modal .kl-bar .kl-badge{margin-left:auto}
 /* alte, kleine Zurück-Knöpfe ausblenden (sie bleiben im Code und werden vom großen Knopf ausgelöst) */
 #modal .back-btn,#pr-home,#geo-home,#hz-home,#sb-home,#lu-home,#btn-quit{display:none !important}
 .kl-bar{justify-content:flex-end;min-height:0}
@@ -1019,7 +1029,7 @@ input[type=range].spd{height:34px}
 .scr{background:#fdf8ee}
 .scr-top{min-height:calc(var(--kt-zh) + 20px);padding:10px 14px 10px calc(12px + 200px);background:#fff;
   border-bottom:4px solid #bfe3ff}
-.scr-title{font-size:clamp(1.4rem,3.4vw,2rem)}
+.scr-title{font-size:clamp(1.4rem,3.4vw,2rem);overflow-wrap:anywhere;hyphens:auto;line-height:1.15}
 .scr-btn{font-size:1.3rem;min-height:56px;padding:10px 22px;border-width:3px}
 .prog-txt{font-size:1.45rem}
 .pr-q{font-size:clamp(1.4rem,3vw,1.8rem)}
@@ -1042,7 +1052,7 @@ input[type=range].spd{min-width:0}
 #target-bar{top:auto;bottom:10px;font-size:1.1rem;color:rgba(255,255,255,.85)}
 .btn-col{width:min(175px,30vw)}
 .cat-btn{font-size:clamp(1.05rem,2.6vw,1.5rem);min-height:62px;max-height:92px;border-radius:18px}
-#word-display{font-size:clamp(1.1rem,3.4vw,2rem);padding:10px 22px}
+#word-display{font-size:clamp(1.1rem,3.4vw,2rem);padding:10px 22px;z-index:16}
 
 /* Spielerkarten im Tennis: oben an der Mittellinie */
 .player-overlay{top:12px;transform:none;gap:2px;padding:8px 18px 10px !important;border-radius:24px;border:4px solid #fff;
@@ -1051,8 +1061,8 @@ input[type=range].spd{min-width:0}
 .player-overlay.right{left:calc(50% + 10px);transform:none}
 #court-wrap .player-overlay.left{background:var(--kt-p1)}
 #court-wrap .player-overlay.right{background:var(--kt-p2)}
-.player-overlay .p-name,.player-overlay .p-name.active{font-size:clamp(1.15rem,2.6vw,1.6rem);color:#fff;text-shadow:none;
-  max-width:min(260px,34vw);overflow:hidden;text-overflow:ellipsis}
+.player-overlay .p-name,.player-overlay .p-name.active{font-size:clamp(1.4rem,3.2vw,2.4rem);color:#fff;text-shadow:none;
+  max-width:min(300px,40vw);white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.1}
 .player-overlay .p-pts,.player-overlay .p-pts.active{font-size:clamp(2.6rem,7vw,4rem);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
 .player-overlay .p-dot{width:16px;height:16px;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7)}
 .player-overlay .p-dot.filled{background:#ffeb3b;border-color:#fff}
@@ -1065,14 +1075,30 @@ input[type=range].spd{min-width:0}
 #court-wrap.uhr-mode #uhr-center{top:calc(var(--kt-zh) + 26px)}
 .geo-fall{font-size:clamp(1.15rem,2.6vw,1.6rem)}
 
+/* Tennis: Wer ist dran? (st.toSide → .p-name.active) – nicht im Uhr-Duell, dort antworten beide */
+#court-wrap:not(.uhr-mode) .player-overlay{transform-origin:50% 0}
+#court-wrap:not(.uhr-mode) .player-overlay:not(:has(.p-name.active)){opacity:.7;transform:scale(.9)}
+#court-wrap:not(.uhr-mode) .player-overlay:has(.p-name.active){transform:scale(1.06)}
+#court-wrap:not(.uhr-mode) .player-overlay:has(.p-name.active)::after{content:"Du bist dran!";position:absolute;top:calc(100% + 12px);left:50%;
+  transform:translateX(-50%);white-space:nowrap;background:#ffeb3b;color:#3e2723;font-size:clamp(1.15rem,2.8vw,1.8rem);font-weight:700;
+  padding:6px 18px;border-radius:30px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:ktDran 1s ease-in-out infinite}
+@keyframes ktDran{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.1)}}
+#court-wrap:not(.uhr-mode):has(#p1-name.active) #btns-left .cat-btn,
+#court-wrap:not(.uhr-mode):has(#p2-name.active) #btns-right .cat-btn{outline:5px solid #ffeb3b;outline-offset:2px}
+#court-wrap:not(.uhr-mode):has(#p1-name.active) #btns-right .cat-btn,
+#court-wrap:not(.uhr-mode):has(#p2-name.active) #btns-left .cat-btn{filter:grayscale(.6) brightness(.75)}
+@media (prefers-reduced-motion:reduce){#court-wrap .player-overlay::after{animation:none}}
+
 /* Tier-Symbole vor den Namen (überall gleich) */
 .player-overlay.left .p-name::before,#sb-p0 .sb-pname::before,#hz-p0 .sb-pname::before,
 #hz-lane0 .hz-lname::before,#geo-lane0 .hz-lname::before{content:"🐬 "}
 .player-overlay.right .p-name::before,#sb-p1 .sb-pname::before,#hz-p1 .sb-pname::before,
 #hz-lane1 .hz-lname::before,#geo-lane1 .hz-lname::before{content:"🦁 "}
 
-/* Spielerkarten in Silben-Duell und Herz-Duell */
-#sb-p0 .sb-pname,#hz-p0 .sb-pname,#sb-p1 .sb-pname,#hz-p1 .sb-pname{color:#fff;font-size:clamp(1.2rem,2.6vw,1.7rem);
+/* Spielerkarten in Silben-Duell und Herz-Duell: Tier immer in eigener Zeile über dem Namen */
+#sb-p0 .sb-pname::before,#hz-p0 .sb-pname::before,#sb-p1 .sb-pname::before,#hz-p1 .sb-pname::before{display:block}
+#sb-p0 .sb-pname,#hz-p0 .sb-pname,#sb-p1 .sb-pname,#hz-p1 .sb-pname{color:#fff;font-size:clamp(1.4rem,2.8vw,2.4rem);text-align:center;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.1;
   padding:8px 14px;border-radius:20px 20px 0 0;border:4px solid #fff;border-bottom:0}
 #sb-p0 .sb-pts,#hz-p0 .sb-pts,#sb-p1 .sb-pts,#hz-p1 .sb-pts{color:#fff;font-size:clamp(2.8rem,7vw,4.4rem);
   padding:2px 10px 10px;border-radius:0 0 20px 20px;border:4px solid #fff;border-top:0;margin-top:-12px;
@@ -1082,7 +1108,10 @@ input[type=range].spd{min-width:0}
 .sb-player.win .sb-pts{color:#fff;box-shadow:0 0 0 6px #ffeb3b}
 
 /* Spielerköpfe in den Bahnen (Herzregen, Sachunterricht-Battles) */
-.hz-lhead{padding:8px 14px;font-size:clamp(1.15rem,2.6vw,1.6rem);color:#fff}
+.hz-lhead{display:grid;grid-template-columns:1fr minmax(0,max-content) 1fr;align-items:center;gap:10px;
+  padding:8px 14px;font-size:clamp(1.5rem,4vw,3rem);line-height:1.15;color:#fff}
+.hz-lname{grid-column:2;text-align:center;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.hz-lhead .hz-lpts{grid-column:3;justify-self:end}
 #hz-lane0 .hz-lhead,#geo-lane0 .hz-lhead{background:var(--kt-p1)}
 #hz-lane1 .hz-lhead,#geo-lane1 .hz-lhead{background:var(--kt-p2)}
 .hz-lpts{font-size:clamp(1.8rem,4.4vw,2.6rem);min-width:2.2em;padding:2px 14px;border-radius:30px;background:#fff;text-align:center;line-height:1.1}
@@ -1105,13 +1134,20 @@ input[type=range].spd{min-width:0}
   #court-wrap:not(.uhr-mode) .player-overlay{top:calc(var(--kt-zh) + 26px)}
 }
 @media (max-width:600px){
+  /* schmale Bahnen: Name mittig in eigener Zeile, Punkte darunter */
+  .hz-lhead{grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px;padding:6px 8px}
+  .hz-lname{grid-column:1;max-width:100%}
+  .hz-lhead .hz-lpts{grid-column:1;justify-self:center}
   :root{--kt-zh:52px}
   #kt-zurueck{font-size:1.2rem;padding:0 16px 0 8px}
   #kt-zurueck svg{width:28px;height:28px}
   .scr-top{padding-left:calc(12px + 160px);gap:8px}
-  .scr-title{font-size:1.3rem}
+  .scr-title{font-size:1.15rem}
   .scr-btn{font-size:1.05rem;min-height:48px;padding:8px 14px}
-  #modal .panel{padding:22px 16px}
+  /* „Einstellungen“ als Zahnrad, damit der Titel Platz hat (Text bleibt für Vorlese-Programme erhalten) */
+  .scr-top [id$="-set-btn"]{font-size:0;width:52px;min-width:52px;padding:0;display:flex;align-items:center;justify-content:center}
+  .scr-top [id$="-set-btn"]::before{content:"⚙️";font-size:1.5rem}
+  #modal .panel{padding:22px 16px;--kt-pt:22px;--kt-pl:16px}
   .tile-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
   .player-overlay{min-width:0;padding:6px 10px 8px !important}
 }
@@ -5336,10 +5372,20 @@ function stopConfetti(){
     if(sichtbar(g)) return function(){ askQuit(); };
     return null;
   }
+  // Im Menü sitzt der Knopf oben links IM Kasten, sonst fest oben links am Bildschirm
+  function platzieren(imMenue){
+    var panel=document.querySelector('#modal .panel');
+    if(imMenue&&panel){ if(knopf.parentNode!==panel) panel.insertBefore(knopf,panel.firstChild); }
+    else if(knopf.parentNode!==document.body) document.body.appendChild(knopf);
+    knopf.classList.toggle('im-kasten',!!imMenue);
+    if(imMenue&&panel&&!knopf.hidden) panel.style.setProperty('--kt-zb',(knopf.offsetWidth+12)+'px');
+    document.body.classList.toggle('kt-menue-knopf',!!imMenue&&!knopf.hidden);
+  }
   function aktualisieren(){
     var z=ziel();
     knopf.hidden=!z;
     var md=document.getElementById('modal');
+    platzieren(sichtbar(md)&&!sichtbarerBildschirm()&&!sichtbar(document.getElementById('game')));
     document.body.classList.toggle('kt-start', sichtbar(md)&&offeneSeite()==='mn-pageK');
   }
   knopf.addEventListener('click',function(){
